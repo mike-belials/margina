@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Margina</title>
+<style>
+:root{--bg:#0d0f14;--card:#161922;--card2:#1d212c;--line:rgba(255,255,255,.09);--ink:#f3f5f8;--sub:#9aa3b2;--brand:#00E676;--brand2:#00b35c;--accent:#0ea5e9;--warn:#f59e0b;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 8px}
+header.app{padding:6px 2px 14px}
+header.app h1{font-size:20px;margin:0 0 3px;font-weight:800;letter-spacing:-.3px}
+header.app p{margin:0;color:var(--sub);font-size:12.5px}
+.section{display:none;animation:fade .25s ease}
+.section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2.sec{font-size:15px;margin:2px 0 12px;font-weight:700;display:flex;align-items:center;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+label{display:block;font-size:12.5px;color:var(--sub);margin:0 0 6px;font-weight:600}
+.field{margin-bottom:13px}
+input,select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:11px;color:var(--ink);padding:12px 13px;font-size:15px;outline:none}
+input:focus,select:focus{border-color:var(--brand)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button.primary{width:100%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#04120a;border:0;border-radius:12px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 22px -10px rgba(0,230,118,.6)}
+button.ghost{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.result{background:linear-gradient(180deg,rgba(0,230,118,.12),rgba(0,230,118,.03));border:1px solid rgba(0,230,118,.3);border-radius:var(--r);padding:16px;margin-top:4px}
+.result .big{font-size:32px;font-weight:900;line-height:1;letter-spacing:-.5px}
+.result .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--sub);margin-bottom:4px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.row:first-of-type{border-top:0}
+.row b{font-weight:700}
+.muted{color:var(--sub)}
+.hist{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:9px;font-size:13px}
+.hist .t{font-size:11px;color:var(--sub)}
+.empty{text-align:center;color:var(--sub);padding:34px 10px;font-size:13.5px}
+.empty .ic{font-size:34px;display:block;margin-bottom:8px;opacity:.6}
+ul.tips{margin:0;padding-left:18px;color:var(--sub);font-size:13.5px;line-height:1.7}
+ul.tips li{margin-bottom:6px}ul.tips b{color:var(--ink)}
+nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(16,18,24,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+nav.tabbar button{flex:1;background:none;border:0;color:var(--sub);font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 2px;border-radius:10px}
+nav.tabbar button .ic{font-size:19px;line-height:1}
+nav.tabbar button.on{color:var(--brand)}
+nav.tabbar button.on .ic{transform:translateY(-1px)}
+.brandline{text-align:center;color:var(--sub);font-size:11px;margin-top:6px}
+button.primary{color:#0A0A0A!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="app">
+    <h1>🧮 Margina</h1>
+    <p>Hitung Harga Pokok Produksi + harga jual ideal buat seller & UMKM.</p>
+  </header>
+
+  <!-- ===== HITUNG ===== -->
+  <div class="section active" id="s-hitung">
+    <h2 class="sec">Hitung HPP</h2>
+    <div class="card">
+      <div class="field"><label>Nama produk (opsional)</label><input id="nama" placeholder="Contoh: Keripik Singkong"></div>
+      <div class="grid2">
+        <div class="field"><label>Biaya bahan (Rp)</label><input id="bahan" type="number" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label>Biaya tenaga (Rp)</label><input id="tenaga" type="number" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Overhead (Rp)</label><input id="overhead" type="number" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label>Jumlah produksi (unit)</label><input id="qty" type="number" inputmode="numeric" placeholder="1"></div>
+      </div>
+      <div class="field"><label>Target margin (%)</label><input id="margin" type="number" inputmode="numeric" placeholder="30"></div>
+      <button class="primary" onclick="hitung()">Hitung Sekarang</button>
+    </div>
+    <div id="out"></div>
+  </div>
+
+  <!-- ===== RIWAYAT ===== -->
+  <div class="section" id="s-riwayat">
+    <h2 class="sec">Riwayat Hitungan</h2>
+    <div id="histWrap"></div>
+  </div>
+
+  <!-- ===== PANDUAN ===== -->
+  <div class="section" id="s-panduan">
+    <h2 class="sec">Panduan Pakai</h2>
+    <div class="card">
+      <ul class="tips">
+        <li><b>Biaya bahan</b> = total semua bahan baku + kemasan untuk 1 batch produksi.</li>
+        <li><b>Biaya tenaga</b> = upah/ongkos bikin (termasuk waktu kamu sendiri).</li>
+        <li><b>Overhead</b> = listrik, gas, sewa, transport — biaya nempel yang lain.</li>
+        <li><b>Jumlah produksi</b> = berapa unit yang dihasilkan dari total biaya di atas.</li>
+        <li><b>Target margin</b> = untung yang kamu mau (%). 30-50% umum buat UMKM.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <ul class="tips">
+        <li><b>Margin</b> = untung dihitung dari harga jual. <b>Markup</b> = untung dari HPP. Tool ini pakai margin.</li>
+        <li>Jangan lupa masukin ongkos packing & marketing ke overhead biar harga jual realistis.</li>
+        <li>Bandingin harga jual saran vs harga pasar. Kalau kemahalan, tekan HPP dulu.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== TENTANG ===== -->
+  <div class="section" id="s-tentang">
+    <h2 class="sec">Tentang</h2>
+    <div class="card">
+      <p class="muted" style="font-size:13.5px;line-height:1.7;margin:0 0 10px">Tool kalkulator HPP & harga jual buat UMKM. Semua hitungan jalan di HP/laptop kamu — <b style="color:var(--ink)">100% offline</b>, data riwayat tersimpan lokal di browser, nggak ada yang dikirim ke mana-mana.</p>
+      <p class="muted" style="font-size:13.5px;line-height:1.7;margin:0">Cara pakai offline: cukup buka file ini, atau simpan ke HP. Bisa kamu rebrand & jual lagi.</p>
+    </div>
+    <div class="brandline">⚡ Dibuat pakai Tool Builder</div>
+  </div>
+</div>
+
+<nav class="tabbar">
+  <button class="on" data-t="hitung" onclick="tab('hitung')"><span class="ic">🧮</span>Hitung</button>
+  <button data-t="riwayat" onclick="tab('riwayat')"><span class="ic">🗂️</span>Riwayat</button>
+  <button data-t="panduan" onclick="tab('panduan')"><span class="ic">📖</span>Panduan</button>
+  <button data-t="tentang" onclick="tab('tentang')"><span class="ic">ℹ️</span>Tentang</button>
+</nav>
+
+<script>
+var KEY="hpp_hist_v1";
+function rp(n){return "Rp "+Math.round(n||0).toLocaleString("id-ID");}
+function num(id){return parseFloat(document.getElementById(id).value)||0;}
+function tab(t){
+  document.querySelectorAll('.section').forEach(function(s){s.classList.toggle('active',s.id==='s-'+t);});
+  document.querySelectorAll('nav.tabbar button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  window.scrollTo(0,0);
+  if(t==='riwayat') renderHist();
+}
+function loadHist(){try{return JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){return [];}}
+function saveHist(a){try{localStorage.setItem(KEY,JSON.stringify(a.slice(0,30)));}catch(e){}}
+function hitung(){
+  var bahan=num('bahan'),tenaga=num('tenaga'),overhead=num('overhead'),qty=num('qty')||1,margin=num('margin');
+  var total=bahan+tenaga+overhead;
+  var hpp=total/qty;
+  var harga = margin<100 && margin>0 ? hpp/(1-margin/100) : hpp*(1+margin/100);
+  var profit=harga-hpp;
+  document.getElementById('out').innerHTML=
+    '<div class="result"><div class="lbl">Harga Pokok (HPP) / unit</div><div class="big">'+rp(hpp)+'</div>'+
+    '<div class="row"><span class="muted">Total biaya produksi</span><b>'+rp(total)+'</b></div>'+
+    '<div class="row"><span class="muted">Harga jual disarankan</span><b style="color:var(--brand)">'+rp(harga)+'</b></div>'+
+    '<div class="row"><span class="muted">Profit / unit</span><b>'+rp(profit)+' ('+(margin||0)+'%)</b></div>'+
+    '<div style="margin-top:12px"><button class="ghost" onclick="simpan('+hpp+','+harga+','+profit+')">💾 Simpan ke riwayat</button></div></div>';
+}
+function simpan(hpp,harga,profit){
+  var a=loadHist();
+  a.unshift({nama:document.getElementById('nama').value||"Tanpa nama",hpp:hpp,harga:harga,profit:profit,t:new Date().toLocaleString("id-ID")});
+  saveHist(a); tab('riwayat');
+}
+function renderHist(){
+  var a=loadHist(),w=document.getElementById('histWrap');
+  if(!a.length){w.innerHTML='<div class="empty"><span class="ic">🗂️</span>Belum ada hitungan tersimpan.<br>Hitung dulu di tab Hitung, lalu Simpan.</div>';return;}
+  w.innerHTML=a.map(function(h){return '<div class="hist"><b>'+h.nama+'</b><div class="t">'+h.t+'</div>'+
+    '<div class="row"><span class="muted">HPP</span><b>'+rp(h.hpp)+'</b></div>'+
+    '<div class="row"><span class="muted">Harga jual</span><b style="color:var(--brand)">'+rp(h.harga)+'</b></div></div>';}).join('')+
+    '<button class="ghost" onclick="if(confirm(\'Hapus semua riwayat?\')){try{localStorage.removeItem(KEY)}catch(e){};renderHist()}">Hapus semua</button>';
+}
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"9342f4b042b5485daeb68ea370085721","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
